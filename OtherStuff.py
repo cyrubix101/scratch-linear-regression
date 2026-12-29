@@ -1,6 +1,7 @@
 
 import matplotlib.pyplot as plt
 
+
 class Data:
     def __init__(self, array):
         self.data = array
@@ -10,6 +11,23 @@ class Data:
         plt.xlabel('X axis')
         plt.ylabel('Y axis')
         plt.grid(True)
+        plt.show()
+
+    def showData(self, m, b):
+        x_values = self.data[0]
+        y_values = self.data[1]
+
+        line_x = [min(x_values), max(x_values)]
+        line_y = [m * x + b for x in line_x]
+        
+        plt.scatter(x_values, y_values, label="Actual Points")
+        # Plot the line
+        plt.plot(line_x, line_y, color="red", label="y = mx + b")
+
+        plt.xlabel("X")
+        plt.ylabel("Y")
+        plt.legend()
+        plt.grid()
         plt.show()
 
     def getErrorOfLine(self, slope, yIntercept):
@@ -41,7 +59,7 @@ class TrainLinearRegression:
         path8 = self.data.getErrorOfLine(self.m, self.b - learningRate)
 
 
-        best = min(currentLoss, path1, path2, path3, path4)
+        best = min(currentLoss, path1, path2, path3, path4, path5, path6, path7, path8)
         if (currentLoss == best):
             return [self.m, self.b]
         else:
@@ -65,7 +83,7 @@ class TrainLinearRegression:
                 self.b += learningRate
             if (path8 == best) :
                 self.b -= learningRate
-            print("M: " + str(self.m) + "B: " + str(self.b))
+            print("M: " + str(self.m) + "    ~     B: " + str(self.b))
             return self.walkDown(learningRate / 2)
     
         
