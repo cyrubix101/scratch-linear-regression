@@ -50,7 +50,7 @@ class TrainLinearRegression:
     def walkDown(self, learningRate):
         currentLoss = self.data.getErrorOfLine(self.m, self.b)
         best = currentLoss + 1
-        while (currentLoss != best or abs(currentLoss - best) < 0.000001):
+        while (abs(currentLoss - best) > 0.000001 or learningRate > 0.000001):
             currentLoss = self.data.getErrorOfLine(self.m, self.b)
             path1 = self.data.getErrorOfLine(self.m + learningRate, self.b + learningRate)
             path2 = self.data.getErrorOfLine(self.m + learningRate, self.b - learningRate)
@@ -84,6 +84,8 @@ class TrainLinearRegression:
                 if (path8 == best) :
                     self.b -= learningRate
                 print("M: " + str(self.m) + "    ~     B: " + str(self.b))
+            else :
+                learningRate /= 2
         
         if (currentLoss == best):
             return [self.m, self.b]
