@@ -84,6 +84,6 @@ class TrainLinearRegression:
             if (path8 == best) :
                 self.b -= learningRate
             print("M: " + str(self.m) + "    ~     B: " + str(self.b))
-            return self.walkDown(learningRate / 2)
+            return self.walkDown(learningRate)
     
         
