@@ -13,7 +13,7 @@ class Data:
         plt.grid(True)
         plt.show()
 
-    def showData(self, m, b):
+    def showDataWithLine(self, m, b):
         x_values = self.data[0]
         y_values = self.data[1]
 
