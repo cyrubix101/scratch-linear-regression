@@ -21,7 +21,7 @@ class Data:
         loss = 0
         actualYValues = self.data[1]
         for i in range(size):
-                loss += (actualYValues[i] - yValuesLine[i])^2
+                loss += (actualYValues[i] - yValuesLine[i]) * (actualYValues[i] - yValuesLine[i])
         return loss / size
 
 class TrainLinearRegression:
