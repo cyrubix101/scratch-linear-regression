@@ -1,6 +1,6 @@
 
 import matplotlib.pyplot as plt
-
+import random
 
 class Data:
     def __init__(self, array):
@@ -44,8 +44,18 @@ class Data:
 
 class TrainLinearRegression:
     def __init__(self, data):
-        self.m = 0
-        self.b = 0
+        randomIndex1 = random.randint(0, len(data[0]) - 1)
+        randomIndex2 = random.randint(0, len(data[0]) - 1)
+
+        x1 = data[0][randomIndex1]
+        y1 = data[0][randomIndex1]
+
+        x2 = data[0][randomIndex2]
+        y2 = data[0][randomIndex2]
+
+        self.m = (y2 - y1) / (x2 - x1)
+        self.b = y1 - self.m * x1
+        
         self.data = data
     def walkDown(self, learningRate):
         currentLoss = self.data.getErrorOfLine(self.m, self.b)
