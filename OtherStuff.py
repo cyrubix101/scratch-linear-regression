@@ -51,6 +51,7 @@ class TrainLinearRegression:
         currentLoss = self.data.getErrorOfLine(self.m, self.b)
         best = currentLoss + 1
         while (currentLoss != best):
+            currentLoss = self.data.getErrorOfLine(self.m, self.b)
             path1 = self.data.getErrorOfLine(self.m + learningRate, self.b + learningRate)
             path2 = self.data.getErrorOfLine(self.m + learningRate, self.b - learningRate)
             path3 = self.data.getErrorOfLine(self.m - learningRate, self.b + learningRate)
@@ -60,6 +61,7 @@ class TrainLinearRegression:
             path7 = self.data.getErrorOfLine(self.m, self.b + learningRate)
             path8 = self.data.getErrorOfLine(self.m, self.b - learningRate)
             best = min(currentLoss, path1, path2, path3, path4, path5, path6, path7, path8)
+            
             if (currentLoss != best):
                 if (path1 == best) :
                     self.m += learningRate
