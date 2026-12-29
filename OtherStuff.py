@@ -14,12 +14,45 @@ class Data:
 
     def getErrorOfLine(self, slope, yIntercept):
         xValues = self.data[0]
+        size = xValues.length
         yValuesLine = []
-        for i in range(xValues.length):
+        for i in range(size):
             yValuesLine.append(slope * xValues[i] + yIntercept)
         loss = 0
         actualYValues = self.data[1]
-        for i in range(yValuesLine.length):
+        for i in range(size):
                 loss += (actualYValues[i] - yValuesLine[i])^2
-        return loss
+        return loss / size
+
+class TrainLinearRegression:
+    def __init__(self, data):
+        self.m = 0
+        self.b = 0
+        self.data = data
+    def walkDown(self, learningRate):
+        currentLoss = self.data.getErrorOfLine(self.m, self.b)
+        path1 = self.data.getErrorOfLine(self.m + learningRate, self.b + learningRate)
+        path2 = self.data.getErrorOfLine(self.m + learningRate, self.b - learningRate)
+        path3 = self.data.getErrorOfLine(self.m - learningRate, self.b + learningRate)
+        path4 = self.data.getErrorOfLine(self.m - learningRate, self.b - learningRate)
+
+        best = min(currentLoss, path1, path2, path3, path4)
+        if (currentLoss == best):
+            return [self.m, self.b]
+        else:
+            if (path1 == best) :
+                self.m += learningRate
+                self.b += learningRate
+            if (path2 == best) :
+                self.m += learningRate
+                self.b -= learningRate
+            if (path3 == best) :
+                self.m -= learningRate
+                self.b += learningRate
+            if (path4 == best) :
+                self.m -= learningRate
+                self.b -= learningRate
+            print("M: " + self.m + "B: " + self.b)
+            return self.walkDown(learningRate)
+    
         
