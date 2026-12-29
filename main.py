@@ -8,4 +8,4 @@ houseData = Data([[1, 2, 3, 4, 5],
 model = TrainLinearRegression(houseData)
 model.walkDown(0.5)
 
-houseData.showData(model.m, model.b)
+houseData.showDataWithLine(model.m, model.b)
