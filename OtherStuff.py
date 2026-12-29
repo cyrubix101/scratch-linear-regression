@@ -14,7 +14,7 @@ class Data:
 
     def getErrorOfLine(self, slope, yIntercept):
         xValues = self.data[0]
-        size = xValues.length
+        size = len(xValues)
         yValuesLine = []
         for i in range(size):
             yValuesLine.append(slope * xValues[i] + yIntercept)
