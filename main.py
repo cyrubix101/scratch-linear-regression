@@ -26,5 +26,5 @@ with open("mauna_loa_annual_co2.csv", "r") as file:
 
 CO2data = Data(points)
 largerModel = TrainLinearRegression(CO2data)
-result = largerModel.walkDown(0.1)
+result = largerModel.walkDown(0.01)
 CO2data.showDataWithLine(result[0], result[1])
